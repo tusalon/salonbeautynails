@@ -1,22 +1,22 @@
-// sw.js - Service Worker para Salón mujer Virtuosa
+// sw.js - Service Worker para Salón  Beauty Nails
 
-const CACHE_NAME = 'salonmujervirtuosa-v1';
+const CACHE_NAME = 'salonbeautynails-v1';
 const urlsToCache = [
-  '/salonmujervirtuosa/',
-  '/salonmujervirtuosa/index.html',
-  '/salonmujervirtuosa/admin.html',
-  '/salonmujervirtuosa/admin-login.html',
-  '/salonmujervirtuosa/setup-wizard.html',
-  '/salonmujervirtuosa/editar-negocio.html',
-  '/salonmujervirtuosa/manifest.json',
-  '/salonmujervirtuosa/icons/icon-72x72.png',
-  '/salonmujervirtuosa/icons/icon-96x96.png',
-  '/salonmujervirtuosa/icons/icon-128x128.png',
-  '/salonmujervirtuosa/icons/icon-144x144.png',
-  '/salonmujervirtuosa/icons/icon-152x152.png',
-  '/salonmujervirtuosa/icons/icon-192x192.png',
-  '/salonmujervirtuosa/icons/icon-384x384.png',
-  '/salonmujervirtuosa/icons/icon-512x512.png'
+  '/salonbeautynails/',
+  '/salonbeautynails/index.html',
+  '/salonbeautynails/admin.html',
+  '/salonbeautynails/admin-login.html',
+  '/salonbeautynails/setup-wizard.html',
+  '/salonbeautynails/editar-negocio.html',
+  '/salonbeautynails/manifest.json',
+  '/salonbeautynails/icons/icon-72x72.png',
+  '/salonbeautynails/icons/icon-96x96.png',
+  '/salonbeautynails/icons/icon-128x128.png',
+  '/salonbeautynails/icons/icon-144x144.png',
+  '/salonbeautynails/icons/icon-152x152.png',
+  '/salonbeautynails/icons/icon-192x192.png',
+  '/salonbeautynails/icons/icon-384x384.png',
+  '/salonbeautynails/icons/icon-512x512.png'
 ];
 
 // ============================================
@@ -108,7 +108,7 @@ self.addEventListener('fetch', event => {
           }
           // Si no hay cache y es imagen, devolver icon por defecto
           if (event.request.url.match(/\.(jpg|jpeg|png|gif|svg|webp)$/)) {
-            return caches.match('/salonmujervirtuosa/icons/icon-192x192.png');
+            return caches.match('/salonbeautynails/icons/icon-192x192.png');
           }
           return new Response('Error de red', { status: 408 });
         });
@@ -138,6 +138,6 @@ self.addEventListener('message', event => {
   }
 });
 
-console.log('✅ Service Worker configurado para Salón mujer Virtuosa');
+console.log('✅ Service Worker configurado para Salón  Beauty Nails');
 console.log('📦 Cache:', CACHE_NAME);
 console.log('📄 Archivos a cachear:', urlsToCache.length);
